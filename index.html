@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数竞攀登营</title>
+<meta name="description" content="高中数学竞赛互动练习：138 道题的升维降维关系图、积分挑战和几何实验室。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e4a47'/%3E%3Cpath d='M4 26 16 7l12 19z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<header id="top"><div class="wrap bar"><h1>数竞攀登营</h1><button id="who"></button></div>
+<svg id="hero" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="四层雪山：高考、一试、二试、集训">
+<circle cx="742" cy="118" r="34" fill="#ffe3cf"/>
+<path d="M0 230 130 150 220 190 340 105 430 165 500 60 560 108 600 88 700 178 800 128 900 190 1000 150V300H0Z" fill="#8a6f86"/>
+<path d="M500 60 560 108 600 88 640 124 604 132 582 118 556 150 528 122 500 142 478 118 448 140 462 116Z" fill="#fff"/><path d="M500 60 528 122 500 142 512 190 560 240 700 178 640 124 604 132 582 118 556 150Z" fill="#5d4763" opacity=".45"/>
+<path d="M0 262 120 205 260 236 400 176 520 226 640 190 780 240 900 206 1000 236V300H0Z" fill="#2a6f7c"/><path d="M400 176 520 226 470 262 420 232Z M640 190 780 240 700 268 650 232Z" fill="#1d5663"/>
+<path d="M0 282 200 246 420 274 620 248 820 278 1000 254V300H0Z" fill="#1d6a49"/><path d="M60 274l9-26 9 26zM84 272l11-32 11 32zM868 272l10-30 10 30zM894 270l8-24 8 24zM300 268l8-24 8 24z" fill="#0f4a33"/>
+<path id="trail" d="M170 262C250 240 330 250 390 222S470 200 455 170 520 150 498 118 505 85 500 62" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="3 7"/>
+<g id="camps"></g><g id="me"><path d="M0 0V-26" stroke="#fff" stroke-width="3"/><path d="M0-26 20-19 0-12Z" fill="#ff5a3c"/><circle r="5" fill="#fff"/></g></svg>
+<div id="stat"></div></header>
+<nav class="wrap" role="tablist" id="nav"></nav>
+<main class="wrap">
+<section id="p-map"><div id="mapHome"><h2>十二条路线，每题都能往上往下走</h2><p class="mut" style="margin-top:6px">选一条路线，从母题出发。往上是升维，往下是降维，同一层是变式。</p><div id="fams"></div></div><div id="famBox" hidden><button class="lnk" id="back">← 全部路线</button><h2 id="famT"></h2><p class="mut" id="famI"></p><div id="fam"><div><svg id="map"></svg><p class="mut" style="margin-top:8px">点圆点看题。连线上的字：降 = 降维，变 = 变式，升 = 升维，融 = 结合别的知识。实心 = 已答对。</p></div><div id="card1"></div></div></div></section>
+<section id="p-day" hidden><h2>今日五题</h2><p class="mut" id="dayI" style="margin:6px 0 14px"></p><div id="dayD" class="steps" style="margin-bottom:14px"></div><div id="card2" style="max-width:680px"></div></section>
+<section id="p-lab" hidden><h2>几何实验室</h2><p class="mut" style="margin-top:6px">拖动橙红色的点，看哪些量变，哪些量不变。也可以选中点后用方向键微调。</p><div id="labs"></div><div id="lab"><svg id="stage" class="geo" viewBox="0 0 640 520" aria-label="可拖动的几何图形"><g id="art"></g><g id="hds"></g></svg><div><h3 id="labT"></h3><p id="labS" style="margin-top:6px"></p><div id="reads" aria-live="off"></div><div class="seg"><button id="labR">恢复原位</button><button id="labQ" class="go">做一道相关的题</button></div></div></div></section>
+<section id="p-rank" hidden><h2>排行榜</h2><p class="mut" id="rankI" style="margin-top:6px"></p><div class="seg" id="rankS"></div><table id="rank"><thead><tr><th>名次</th><th>学生</th><th class="r">答对</th><th class="r">积分</th></tr></thead><tbody></tbody></table><p id="rankE" class="mut" style="margin-top:14px"></p>
+<div class="two"><div class="card"><h3>交成绩</h3><p class="mut" style="margin:6px 0 10px">不能直接上榜的同学，把成绩码复制给老师。</p><button id="cpy">复制我的成绩码</button><textarea id="codeOut" rows="3" readonly hidden style="margin-top:10px" aria-label="成绩码"></textarea></div><div class="card"><h3>老师录入</h3><p class="mut" style="margin:6px 0 10px">粘贴学生的成绩码，一行一个。</p><textarea id="codeIn" rows="3" aria-label="粘贴成绩码"></textarea><button id="imp" style="margin-top:8px">录入</button></div></div><p id="codeM" class="msg" hidden></p><button class="lnk" id="unh" hidden style="margin-top:14px">恢复所有隐藏的名字</button><p class="mut" style="margin-top:18px">做题记录只保存在这台设备的浏览器里，清除浏览器数据会丢失。</p></section>
+<section id="p-idea" hidden><h2>看到什么，先想什么</h2><p class="mut" style="margin-top:6px">题目没思路时回来翻一翻，再点进对应的路线练。</p><div id="ideas"></div></section>
+</main>
+<dialog id="dlg"><h3>谁来爬山？</h3><div id="pl"></div><form id="nf"><label for="nn" class="mut">新同学的昵称（会显示在排行榜上，建议不用真名）</label><div class="ans" style="margin-top:6px"><input id="nn" maxlength="12" autocomplete="off" placeholder="例如 小飞侠"><button class="go">加入</button></div></form><button class="lnk" id="dc" style="margin-top:10px">关闭</button></dialog>
+<script src="js/data.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/geometry.js"></script>
+<script src="js/app.js"></script>
+
+</body></html>
